@@ -4,10 +4,8 @@ import dev.latvian.mods.kubejs.script.SourceLine;
 import dev.latvian.mods.kubejs.typings.Info;
 import dev.latvian.mods.kubejs.typings.Param;
 import dev.latvian.mods.rhino.Context;
-import dev.latvian.mods.rhino.type.TypeInfo;
 import dev.latvian.mods.rhino.util.HideFromJS;
 import dev.latvian.mods.rhino.util.ReturnsSelf;
-import io.github.notenoughmail.kubejstfc.util.RecordIndexHint;
 import io.github.notenoughmail.worldjs.util.Validations;
 import net.dries007.tfc.world.settings.RockLayerSettings;
 import net.dries007.tfc.world.settings.RockSettings;
@@ -22,8 +20,6 @@ import java.util.function.Consumer;
 
 @ReturnsSelf
 public class SettingsBuilder {
-
-    private static final TypeInfo ROCK_SETTINGS = TypeInfo.of(RockSettings.class);
 
     public static Settings build(Context ctx, Consumer<SettingsBuilder> builder) {
         final SettingsBuilder b = new SettingsBuilder();
@@ -90,9 +86,8 @@ public class SettingsBuilder {
             @Param(name = "name", value = "The name the rock will be referred to in the generator"),
             @Param(name = "settings", value = "The blocks that make up the rock")
     })
-    @RecordIndexHint(1) // Not sure if this'll actually help
-    public SettingsBuilder withRock(String name, RockSettings settings) {
-        rocks.put(name, Holder.direct(settings));
+    public SettingsBuilder withRockDirect(String name, RockSettings rock) {
+        rocks.put(name, Holder.direct(rock));
         return this;
     }
 

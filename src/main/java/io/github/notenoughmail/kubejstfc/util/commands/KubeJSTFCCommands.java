@@ -20,6 +20,7 @@ import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.ResourceArgument;
 import net.minecraft.commands.arguments.ResourceKeyArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import net.minecraft.commands.synchronization.SuggestionProviders;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.ClickEvent;
@@ -171,6 +172,27 @@ public class KubeJSTFCCommands {
                                                                         IntegerArgumentType.getInteger(ctx, "elevation"),
                                                                         ctx
                                                                 ))
+                                                        )
+                                                )
+                                        )
+                                )
+                        )
+                        .then(literal("check_spawn")
+                                .then(argument("entity_type", ResourceArgument.resource(buildCtx, Registries.ENTITY_TYPE))
+                                        .suggests(SuggestionProviders.SUMMONABLE_ENTITIES)
+                                        .executes(CheckSpawn::check)
+                                )
+                        )
+                        .then(literal("find_climate")
+                                .then(argument("temperature", OmittableRange.arg())
+                                        .then(argument("rainfall", OmittableRange.arg())
+                                                .then(argument("rain_variance", OmittableRange.arg())
+                                                        .then(argument("groundwater", OmittableRange.arg())
+                                                                .then(argument("radius", IntegerArgumentType.integer(64, 20000))
+                                                                        .then(argument("sample_spacing", IntegerArgumentType.integer(16))
+                                                                                .executes(FindClimate::find)
+                                                                        )
+                                                                )
                                                         )
                                                 )
                                         )

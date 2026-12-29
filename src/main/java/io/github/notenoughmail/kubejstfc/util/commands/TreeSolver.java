@@ -411,17 +411,17 @@ public class TreeSolver {
         return Arrays.stream(Helpers.DIRECTIONS).map(center::relative);
     }
 
-    public static ArgType arg(CommandBuildContext ctx, boolean log) {
-        return new ArgType(ctx, log);
+    public static Argument arg(CommandBuildContext ctx, boolean log) {
+        return new Argument(ctx, log);
     }
 
     public static Block get(String name, CommandContext<CommandSourceStack> ctx) {
         return ctx.getArgument(name, BlockInput.class).getState().getBlock();
     }
 
-    public static final class ArgType extends BlockStateArgument {
+    public static final class Argument extends BlockStateArgument {
         private final boolean log;
-        public ArgType(CommandBuildContext pBuildContext, boolean log) {
+        public Argument(CommandBuildContext pBuildContext, boolean log) {
             super(filter(pBuildContext, log));
             this.log = log;
         }

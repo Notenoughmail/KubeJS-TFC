@@ -8,8 +8,6 @@ import io.github.notenoughmail.kubejstfc.util.Printer;
 import io.github.notenoughmail.kubejstfc.util.commands.DataType;
 import io.github.notenoughmail.kubejstfc.util.commands.KubeJSTFCCommands;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 
 public interface Describe {
 
@@ -22,10 +20,9 @@ public interface Describe {
             return KubeJSTFCCommands.failMsg("%s does not have a value named %s".formatted(DataTypes.nameOf(dataType), id), ctx);
         }
 
-        final MutableComponent text = Component.empty();
-        text.append("\nInfo for %s in %s:\n".formatted(id, DataTypes.nameOf(dataType)));
-        dataType.display(value, Printer.create(text));
-        KubeJSTFCCommands.sysMsg(text, ctx);
+        final Printer printer = Printer.createWithHeader("Info for %s in %s:".formatted(id, DataTypes.nameOf(dataType)));
+        dataType.display(value, printer);
+        KubeJSTFCCommands.sysMsg(printer.getFormattedText(), ctx);
         return 1;
     }
 }

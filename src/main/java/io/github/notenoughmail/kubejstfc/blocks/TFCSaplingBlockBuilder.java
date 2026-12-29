@@ -16,7 +16,6 @@ import net.dries007.tfc.common.blockentities.TFCBlockEntities;
 import net.dries007.tfc.common.blocks.ExtendedProperties;
 import net.dries007.tfc.common.blocks.wood.TFCSaplingBlock;
 import net.dries007.tfc.common.blocks.wood.Wood;
-import net.dries007.tfc.util.registry.RegistryWood;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -80,11 +79,12 @@ public class TFCSaplingBlockBuilder extends ExtendedPropertiesBlockBuilder imple
     }
 
     public IAcceptRegistryWoodBuilder useTheseValuesForWood() {
-        if (wood != null) {
-            wood.treeGrower(treeGrower);
-            wood.ticksToGrowSupplier(growth);
-        }
-        return this;
+        return applyValuesToWood(
+                wood,
+                w -> w
+                        .treeGrower(treeGrower)
+                        .ticksToGrowSupplier(growth)
+        );
     }
 
     @Info("Sets the tree feature of the sapling")

@@ -18,7 +18,6 @@ import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blocks.wood.LogBlock;
 import net.dries007.tfc.common.blocks.wood.Wood;
 import net.dries007.tfc.common.component.TFCComponents;
-import net.minecraft.Util;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
@@ -129,7 +128,7 @@ public class LogBlockBuilder extends ExtendedPropertiesBlockBuilder {
         @Override
         public Block createObject() {
             if (wood != null)
-                stripped.ifNotMarkedNull(b -> wood.accept(b, Wood.BlockType.STRIPPED_LOG));
+                wood.accept(stripped, Wood.BlockType.STRIPPED_LOG);
             return super.createObject();
         }
     }

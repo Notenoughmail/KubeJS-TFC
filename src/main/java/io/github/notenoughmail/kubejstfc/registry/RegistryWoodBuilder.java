@@ -3,10 +3,12 @@ package io.github.notenoughmail.kubejstfc.registry;
 import com.google.common.base.Suppliers;
 import com.google.gson.JsonPrimitive;
 import com.mojang.serialization.JsonOps;
+import dev.latvian.mods.kubejs.block.BlockBuilder;
 import dev.latvian.mods.kubejs.typings.Info;
 import dev.latvian.mods.rhino.util.HideFromJS;
 import dev.latvian.mods.rhino.util.ReturnsSelf;
 import io.github.notenoughmail.kubejstfc.util.Assistant;
+import io.github.notenoughmail.kubejstfc.util.DelayedBuilder;
 import net.dries007.tfc.common.blocks.wood.Wood;
 import net.dries007.tfc.util.registry.RegistryWood;
 import net.minecraft.core.Holder;
@@ -52,13 +54,13 @@ public class RegistryWoodBuilder implements RegistryWood {
     }
 
     @Info("Set the color that describes the wood")
-    public RegistryWoodBuilder woodColor(MapColor color) {
+    public RegistryWoodBuilder woodMapColor(MapColor color) {
         woodColor = color;
         return this;
     }
 
     @Info("Set the color that describes the bark")
-    public RegistryWoodBuilder barkColor(MapColor color) {
+    public RegistryWoodBuilder barkMapColor(MapColor color) {
         barkColor = color;
         return this;
     }
@@ -86,18 +88,18 @@ public class RegistryWoodBuilder implements RegistryWood {
     }
 
     @Info("Set the number of ticks a tree needs to grow")
-    public RegistryWoodBuilder ticksToGrow(int ticks) {
+    public RegistryWoodBuilder ticksToGrowBase(int ticks) {
         return ticksToGrowSupplier(() -> ticks);
     }
 
     @Info("The autumn index of the wood")
-    public RegistryWoodBuilder autumnIndex(int index) {
+    public RegistryWoodBuilder autumnIndexBase(int index) {
         autumnIndex = index;
         return this;
     }
 
     @Info("Set the flower offset of the wood")
-    public RegistryWoodBuilder flowerOffset(float offset) {
+    public RegistryWoodBuilder flowerOffsetBase(float offset) {
         flowerOffset = offset;
         return this;
     }
@@ -109,7 +111,7 @@ public class RegistryWoodBuilder implements RegistryWood {
     }
 
     @Info("Set the underlying vanilla wood type describing the wood")
-    public RegistryWoodBuilder vanillaWoodType(WoodType type) {
+    public RegistryWoodBuilder woodType(WoodType type) {
         woodType = type;
         return this;
     }
@@ -121,18 +123,23 @@ public class RegistryWoodBuilder implements RegistryWood {
     }
 
     @HideFromJS
+    public <T extends BlockBuilder> void accept(DelayedBuilder<T> delayed, Wood.BlockType type) {
+        delayed.queue(b -> accept(b, type));
+    }
+
+    @HideFromJS
+    public <T extends BlockBuilder> void accept(DelayedBuilder.NullCapable<T> nullable, Wood.BlockType type) {
+        nullable.ifNotMarkedNull(b -> accept(b, type));
+    }
+
+    @HideFromJS
     public void accept(Supplier<Block> builder, Wood.BlockType type) {
         blocks.put(type, builder);
     }
 
-    @HideFromJS
-    public void remove(Wood.BlockType type, Supplier<Block> builder) {
-        blocks.remove(type, builder);
-    }
-
     @Info("Associate a block with its type for the wood")
     public RegistryWoodBuilder set(Wood.BlockType type, Holder<Block> block) {
-        blocks.put(type, Assistant.holderAsSupplier(block));
+        accept(Assistant.holderAsSupplier(block), type);
         return this;
     }
 

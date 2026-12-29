@@ -21,6 +21,7 @@ ServerEvents.registry('worldgen/world_preset', event => {
             .biomeSource('tfc:region', _ => {})
             .settings(settings => settings
                 .withRocks(GEN_ROCKS)
+                .withRock('andesite', 'tfc:andesite')
                 .bottomRocks('gneiss', 'schist', 'diorite', 'granite', 'gabbro')
                 .layer('felsic', { granite: 'bottom' })
                 .layer('intermediate', { diorite: 'bottom' })
@@ -89,7 +90,7 @@ ServerEvents.registry('worldgen/world_preset', event => {
             .key('nether')
             .settings(settings => settings
                 // .withRocks(GEN_ROCKS)
-                .withRock('nether', {
+                .withRockDirect('nether', {
                     raw: 'minecraft:netherrack',
                     hardened: 'minecraft:netherrack',
                     gravel: 'minecraft:netherrack',
@@ -97,7 +98,7 @@ ServerEvents.registry('worldgen/world_preset', event => {
                     sand: 'minecraft:netherrack',
                     sandstone: 'minecraft:netherrack'
                 })
-                .withRock('nether2', {
+                .withRockDirect('nether2', {
                     raw: 'minecraft:basalt',
                     hardened: 'minecraft:basalt',
                     gravel: 'minecraft:basalt',
@@ -105,7 +106,7 @@ ServerEvents.registry('worldgen/world_preset', event => {
                     sand: 'minecraft:basalt',
                     sandstone: 'minecraft:basalt'
                 })
-                .withRock('nether3', {
+                .withRockDirect('nether3', {
                     raw: 'minecraft:blackstone',
                     hardened: 'minecraft:blackstone',
                     gravel: 'minecraft:blackstone',

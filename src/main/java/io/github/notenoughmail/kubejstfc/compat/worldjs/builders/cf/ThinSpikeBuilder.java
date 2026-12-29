@@ -12,8 +12,6 @@ import net.dries007.tfc.world.feature.cave.ThinSpikeConfig;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
 
-import java.util.function.Predicate;
-
 @ReturnsSelf
 public class ThinSpikeBuilder extends ConfiguredFeatureBuilder.WithFeature<ThinSpikeConfig> {
 
@@ -32,8 +30,8 @@ public class ThinSpikeBuilder extends ConfiguredFeatureBuilder.WithFeature<ThinS
     public ThinSpikeBuilder state(BlockState state) {
         this.state = Validations.validate(
                 state,
-                (Predicate<BlockState>) s -> s.hasProperty(ThinSpikeBlock.TIP),
-                s -> exception("Block must have tip property")
+                s -> s.hasProperty(ThinSpikeBlock.TIP),
+                (BlockState s) -> exception("Block must have tip property")
                         .customData("required property", ThinSpikeBlock.TIP)
                         .customData("given block(state)", s)
         );

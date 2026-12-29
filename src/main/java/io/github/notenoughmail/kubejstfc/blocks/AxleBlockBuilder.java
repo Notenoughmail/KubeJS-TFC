@@ -127,17 +127,17 @@ public class AxleBlockBuilder extends ExtendedPropertiesBlockBuilder implements 
     public IAcceptRegistryWoodBuilder useRegistryWood(RegistryWoodBuilder builder) {
         this.wood = builder;
         builder.accept(this, Wood.BlockType.AXLE);
-        windmill.queue(b -> builder.accept(b, Wood.BlockType.WINDMILL));
+        builder.accept(windmill, Wood.BlockType.WINDMILL);
         return this;
     }
 
     @Override
     public Block createObject() {
         if (wood != null) {
-            waterwheel.ifNotMarkedNull(b -> wood.accept(b, Wood.BlockType.WATER_WHEEL));
-            gearbox.ifNotMarkedNull(b -> wood.accept(b, Wood.BlockType.GEAR_BOX));
-            clutch.ifNotMarkedNull(b -> wood.accept(b, Wood.BlockType.CLUTCH));
-            bladedAxle.ifNotMarkedNull(b -> wood.accept(b, Wood.BlockType.BLADED_AXLE));
+            wood.accept(waterwheel, Wood.BlockType.WATER_WHEEL);
+            wood.accept(gearbox, Wood.BlockType.GEAR_BOX);
+            wood.accept(clutch, Wood.BlockType.CLUTCH);
+            wood.accept(bladedAxle, Wood.BlockType.BLADED_AXLE);
         }
         return new AxleBlock(createExtendedProperties(), Cast.to(windmill.get()), texture);
     }

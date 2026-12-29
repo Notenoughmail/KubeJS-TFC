@@ -1,11 +1,14 @@
 ## 2.1.1 (W.I.P.)
 - Add `TFC.data.food.applyFakeFoodData(ItemStack)` to apply an uninitialized food data object to the stack so various food properties (such as traits) can be modified before components are first applied (i.e. in the recipe event)
-- Expand WorldJS compatability, bumping the minimum required version of WorldJS (if present) to 1.1.1
+- Expand WorldJS compatibility, bumping the minimum required version of WorldJS (if present) to 1.1.1
   - Add `tfc:overworld` and `kubejs_tfc:wrapped` chunk generator sub builders
   - Add `tfc:region` biome source sub builder
 - Fix `#addRock` being unable to retrieve rock settings from the registry in the world modification event
 - Add `RegistryWoodBuilder` and related methods to relevant builder types
 - Fix `ExtendedProperties` methods being unusable
+- Add commands for finding a specific climate and checking the spawn conditions of a mob
+- Allow custom anvils to specify the height at which items will render in-world
+- Allow custom anvils to specify their hitbox
 
 ### 2.1.0
 - Add support for FirmaLife recipes

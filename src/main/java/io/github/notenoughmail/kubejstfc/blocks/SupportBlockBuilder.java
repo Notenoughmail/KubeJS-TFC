@@ -67,7 +67,7 @@ public class SupportBlockBuilder extends ExtendedPropertiesBlockBuilder implemen
     @Override
     public IAcceptRegistryWoodBuilder useRegistryWood(RegistryWoodBuilder builder) {
         builder.accept(this, Wood.BlockType.VERTICAL_SUPPORT);
-        horizontal.queue(b -> builder.accept(b, Wood.BlockType.HORIZONTAL_SUPPORT));
+        builder.accept(horizontal, Wood.BlockType.HORIZONTAL_SUPPORT);
         return this;
     }
 

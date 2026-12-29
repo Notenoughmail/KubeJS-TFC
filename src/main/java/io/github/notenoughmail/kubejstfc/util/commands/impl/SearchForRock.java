@@ -1,6 +1,7 @@
 package io.github.notenoughmail.kubejstfc.util.commands.impl;
 
 import com.mojang.brigadier.context.CommandContext;
+import io.github.notenoughmail.kubejstfc.util.Assistant;
 import io.github.notenoughmail.kubejstfc.util.commands.KubeJSTFCCommands;
 import net.dries007.tfc.world.ChunkGeneratorExtension;
 import net.dries007.tfc.world.chunkdata.ChunkDataGenerator;
@@ -11,6 +12,7 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.world.level.block.Block;
+import org.jetbrains.annotations.Nullable;
 
 public interface SearchForRock {
 
@@ -42,10 +44,7 @@ public interface SearchForRock {
                                         f.getX(),
                                         f.getY(),
                                         f.getZ(),
-                                        Math.round(Math.sqrt(
-                                                Math.pow((f.getX() - origin.getX()), 2) +
-                                                        Math.pow((f.getZ() - origin.getZ()), 2)
-                                        ))
+                                        Assistant.horizontalDist(f, origin)
                                 )
                         ).withStyle(s -> s.withClickEvent(new ClickEvent(
                                 ClickEvent.Action.SUGGEST_COMMAND,
@@ -58,7 +57,7 @@ public interface SearchForRock {
                 );
                 return 1;
             }
-            return KubeJSTFCCommands.failMsg("Could not find rock in range!", ctx);
+            return KubeJSTFCCommands.failMsg("Could not find rock within %d blocks".formatted(radius), ctx);
         }
         return KubeJSTFCCommands.failMsg("Not a TFC-like world", ctx);
     }
@@ -80,6 +79,7 @@ public interface SearchForRock {
             return new BlockPos(x, elevation, z);
         }
 
+        @Nullable
         public BlockPos find() {
             for (int r = sampleSpacing ; r < radius ; r += sampleSpacing) {
                 for (int x = origin.getX() - r ; x < origin.getX() + r ; x += sampleSpacing) {

@@ -25,6 +25,7 @@ import net.dries007.tfc.util.registry.RegistryMetal;
 import net.dries007.tfc.util.registry.RegistryRock;
 import net.dries007.tfc.util.registry.RegistryWood;
 import net.minecraft.Util;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleOptions;
@@ -34,7 +35,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -249,6 +253,45 @@ public interface Assistant {
         }
     }
 
+    static VoxelShape rotateAroundY(VoxelShape shape) {
+        if (shape == Shapes.block()) {
+            return shape;
+        } else if (shape.isEmpty()) {
+            return Shapes.empty();
+        }
+
+        final List<VoxelShape> parts = new ArrayList<>();
+        shape.forAllBoxes((x0, y0, z0, x1, y1, z1) -> parts.add(Shapes.box(z0, y0, x0, z1, y1, x1)));
+
+        final VoxelShape base = parts.removeFirst();
+        return switch (parts.size()){
+            case 0 -> base;
+            case 1 -> Shapes.or(base, parts.getFirst());
+            default -> parts.stream().reduce(base, Shapes::or);
+        };
+    }
+
+    @Nullable
+    @Contract("_, !null -> !null")
+    static VoxelShape shape(BlockBuilder builder, @Nullable VoxelShape ifEmpty) {
+        if (builder.customShape.isEmpty()) {
+            return ifEmpty;
+        } else {
+            return BlockBuilder.createShape(builder.customShape);
+        }
+    }
+
+    static StrPair strPair(String left, String right) {
+        return new StrPair(left, right);
+    }
+
+    static long horizontalDist(BlockPos b0, BlockPos b1) {
+        return Math.round(Math.sqrt(
+                Math.pow((b0.getX() - b1.getX()), 2) +
+                        Math.pow((b0.getZ() - b1.getZ()), 2)
+        ));
+    }
+
     static <K, V> Supplier<Map<K, V>> unmodifiableView(Supplier<Map<K, V>> constructor, Consumer<Map<K, V>> builder) {
         return Suppliers.memoize(() -> Collections.unmodifiableMap(Util.make(constructor.get(), builder)));
     }
@@ -315,4 +358,6 @@ public interface Assistant {
     interface KubeHandler<T extends KubeEvent> {
         void handle(T t) throws EventExit;
     }
+
+    record StrPair(String left, String right) {}
 }

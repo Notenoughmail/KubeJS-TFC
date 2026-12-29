@@ -3,10 +3,7 @@ package io.github.notenoughmail.kubejstfc.registry;
 import com.mojang.serialization.MapCodec;
 import io.github.notenoughmail.kubejstfc.KubeJSTFC;
 import io.github.notenoughmail.kubejstfc.implementation.DataTypes;
-import io.github.notenoughmail.kubejstfc.util.commands.BooleanTypeInfo;
-import io.github.notenoughmail.kubejstfc.util.commands.DataType;
-import io.github.notenoughmail.kubejstfc.util.commands.Range;
-import io.github.notenoughmail.kubejstfc.util.commands.TreeSolver;
+import io.github.notenoughmail.kubejstfc.util.commands.*;
 import io.github.notenoughmail.kubejstfc.worldgen.generator.RockSurfaceRuleSource;
 import io.github.notenoughmail.kubejstfc.worldgen.generator.WrappedChunkGenerator;
 import net.dries007.tfc.TerraFirmaCraft;
@@ -63,16 +60,20 @@ public class KubeJSTFCRegistries {
 
     static {
         COMMAND_ARGS.register("range", () -> ArgumentTypeInfos.registerByClass(
-                Range.RangeArgumentType.class,
+                Range.Argument.class,
                 SingletonArgumentInfo.contextFree(Range::arg)
         ));
         COMMAND_ARGS.register("tree_solver", () -> ArgumentTypeInfos.registerByClass(
-                TreeSolver.ArgType.class,
-                BooleanTypeInfo.of(TreeSolver.ArgType::log, TreeSolver.ArgType::new)
+                TreeSolver.Argument.class,
+                BooleanTypeInfo.of(TreeSolver.Argument::log, TreeSolver.Argument::new)
         ));
         COMMAND_ARGS.register("data_type", () -> ArgumentTypeInfos.registerByClass(
                 DataType.Argument.class,
                 BooleanTypeInfo.of(DataType.Argument::all, DataType.Argument::new)
+        ));
+        COMMAND_ARGS.register("omittable_range", () -> ArgumentTypeInfos.registerByClass(
+                OmittableRange.Argument.class,
+                SingletonArgumentInfo.contextFree(OmittableRange::arg)
         ));
 
         CHUNK_GENERATOR.register("wrapped", () -> WrappedChunkGenerator.CODEC);

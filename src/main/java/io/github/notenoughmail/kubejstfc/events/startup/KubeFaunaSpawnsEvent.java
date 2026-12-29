@@ -46,18 +46,22 @@ public class KubeFaunaSpawnsEvent implements KubeStartupEvent {
         this.event = event;
     }
 
+    @Info("No restrictions on the spawn placement position")
     public SpawnPlacementType noRestrictions() {
         return SpawnPlacementTypes.NO_RESTRICTIONS;
     }
 
+    @Info("The spawn location must be in a '#tfc:any_infinite_water' tagged fluid")
     public SpawnPlacementType inWater() {
         return SpawnPlacementTypes.IN_WATER;
     }
 
+    @Info("The spawn location must be in a '#minecraft:lava' tagged fluid")
     public SpawnPlacementType inLava() {
         return SpawnPlacementTypes.IN_LAVA;
     }
 
+    @Info("The spawn location must be above a solid block and have two empty blocks of space")
     public SpawnPlacementType onGround() {
         return SpawnPlacementTypes.ON_GROUND;
     }

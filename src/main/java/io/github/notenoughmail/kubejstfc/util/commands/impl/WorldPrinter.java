@@ -34,8 +34,7 @@ public interface WorldPrinter {
     static int worldSettings(CommandContext<CommandSourceStack> ctx) {
         if (ctx.getSource().getLevel().getChunkSource().getGenerator() instanceof ChunkGeneratorExtension ext) {
             final Settings settings = ext.settings();
-            final Printer printer = Printer.create()
-                    .appendPlain("TFC world settings for %s:\n".formatted(ctx.getSource().getLevel().dimension().location()));
+            final Printer printer = Printer.createWithHeader("TFC world settings for %s:".formatted(ctx.getSource().getLevel().dimension().location()));
             Printer.convertRecordToMap(settings).forEach((name, value) -> {
                 if (!name.equals("rockLayerSettings")) {
                     printer.append(name, value);
@@ -57,8 +56,7 @@ public interface WorldPrinter {
         if (ctx.getSource().getLevel().getChunkSource().getGenerator() instanceof ChunkGeneratorExtension ext) {
             final RockLayerSettings.Data rockData = ext.rockLayerSettings().data;
             KubeJSTFCCommands.sysMsg(
-                    Printer.create()
-                            .appendPlain("Rock settings for %s:\n".formatted(ctx.getSource().getLevel().dimension().location()))
+                    Printer.createWithHeader("Rock settings for %s:".formatted(ctx.getSource().getLevel().dimension().location()))
                             .append("bottom", rockData.bottom())
                             .append("oceanFloor", rockData.oceanFloor())
                             .append("land", rockData.land())
@@ -96,8 +94,7 @@ public interface WorldPrinter {
 
     static int rockSetting(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         final Holder.Reference<RockSettings> rock = ResourceKeyArgument.resolveKey(ctx, "rock", RockSettings.KEY, ERROR_INVALID_ROCK_SETTING);
-        final Printer printer = Printer.create()
-                .appendPlain("Rock setting '%s' is:\n".formatted(rock.key().location()));
+        final Printer printer = Printer.createWithHeader("Rock setting '%s' is:".formatted(rock.key().location()));
         final Map<String, ?> fields = Printer.convertRecordToMap(rock.value());
         Assistant.iterate(
                 fields.entrySet(),
@@ -113,8 +110,7 @@ public interface WorldPrinter {
         final ChunkPos pos = new ChunkPos(BlockPos.containing(dPos));
         final ServerLevel level = ctx.getSource().getLevel();
         final ChunkData data = ChunkData.get(level, pos);
-        final Printer printer = Printer.create()
-                .appendPlain("Chunk %s in %s has the following data:\n".formatted(pos, level.dimension().location()))
+        final Printer printer = Printer.createWithHeader("Chunk %s in %s has the following data:".formatted(pos, level.dimension().location()))
                 .append("status", data.status());
 
         if (data.status() == ChunkData.Status.PARTIAL || data.status() == ChunkData.Status.FULL) {

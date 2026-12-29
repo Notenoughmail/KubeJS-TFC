@@ -4,10 +4,10 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import io.github.notenoughmail.kubejstfc.implementation.DataTypes;
+import io.github.notenoughmail.kubejstfc.util.Printer;
 import io.github.notenoughmail.kubejstfc.util.commands.DataType;
 import io.github.notenoughmail.kubejstfc.util.commands.KubeJSTFCCommands;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.network.chat.Component;
 
 import java.util.Set;
 
@@ -22,21 +22,19 @@ public interface Search {
 
         if (search.isEmpty()) {
             return KubeJSTFCCommands.failMsg("There are no %s objects matching %s".formatted(DataTypes.nameOf(dataType), value), ctx);
-        } else if (search.size() == 1) {
-            sysMsg("Found 1 %s object matching %s".formatted(DataTypes.nameOf(dataType), value), ctx);
-        } else {
-            sysMsg("Found %d %s objects matching %s".formatted(search.size(), DataTypes.nameOf(dataType), value), ctx);
         }
 
-        for (String val : search) {
-            sysMsg(
-                    Component.literal("- ").append(
-                            Component.literal(val)
-                                    .withStyle(KubeJSTFCCommands.describeClickEvent(dataType, val))
-                    ),
-                    ctx
-            );
-        }
+        final Printer printer = Printer.createWithHeader(
+                search.size() == 1 ?
+                        "Found 1 %s object matching %s".formatted(DataTypes.nameOf(dataType), value) :
+                        "Found %d %s objects matching %s".formatted(search.size(), DataTypes.nameOf(dataType), value)
+        ).iterate(
+                search,
+                (p, val) -> p.appendPlain("- ")
+                        .appendWithStyle(val, KubeJSTFCCommands.describeClickEvent(dataType, val)),
+                (p, $) -> p.newLine()
+        );
+        sysMsg(printer.getFormattedText(), ctx);
 
         return search.size();
     }

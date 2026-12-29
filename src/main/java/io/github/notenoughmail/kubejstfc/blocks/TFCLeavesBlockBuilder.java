@@ -14,7 +14,6 @@ import io.github.notenoughmail.kubejstfc.registry.RegistryWoodBuilder;
 import io.github.notenoughmail.kubejstfc.util.*;
 import net.dries007.tfc.common.blocks.wood.TFCLeavesBlock;
 import net.dries007.tfc.common.blocks.wood.Wood;
-import net.dries007.tfc.util.registry.RegistryWood;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
@@ -95,12 +94,13 @@ public class TFCLeavesBlockBuilder extends LeavesBuilder implements IAcceptRegis
 
     @Override
     public IAcceptRegistryWoodBuilder useTheseValuesForWood() {
-        if (wood != null) {
-            wood.autumnIndex(autumnIndex);
-            wood.flowerOffset(flowerOffset);
-            wood.conifer(conifer);
-        }
-        return this;
+        return applyValuesToWood(
+                wood,
+                w -> w
+                        .autumnIndexBase(autumnIndex)
+                        .flowerOffsetBase(flowerOffset)
+                        .conifer(conifer)
+        );
     }
 
     @Override
@@ -124,7 +124,7 @@ public class TFCLeavesBlockBuilder extends LeavesBuilder implements IAcceptRegis
                 }
             };
         } else {
-            fallenLeaves.ifNotMarkedNull(b -> wood.accept(b, Wood.BlockType.FALLEN_LEAVES));
+            wood.accept(fallenLeaves, Wood.BlockType.FALLEN_LEAVES);
             if (twig != null)
                 wood.accept(twig, Wood.BlockType.TWIG);
             return new TFCLeavesBlock(createExtendedProperties(), wood, fallenLeaves.get(), twig);

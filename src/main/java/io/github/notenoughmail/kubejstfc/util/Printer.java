@@ -44,6 +44,7 @@ import java.lang.reflect.RecordComponent;
 import java.util.*;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
+import java.util.function.UnaryOperator;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -55,6 +56,14 @@ public final class Printer {
 
     public static Printer create() {
         return create(Component.empty());
+    }
+
+    public static Printer createWithHeader(MutableComponent header) {
+        return create().newLine().append(header).newLine();
+    }
+
+    public static Printer createWithHeader(String header) {
+        return createWithHeader(Component.literal(header));
     }
 
     public static String stringify(@Nullable Object o) {
@@ -83,7 +92,7 @@ public final class Printer {
     public static TextColor color(@Nullable Object o) {
         return switch (o) {
             case null -> COLORS[0];
-            case Number $ -> COLORS[1];
+            case Number $ -> numColor();
             case Boolean $ -> COLORS[2];
             case CharSequence $ -> COLORS[3];
             case ResourceLocation $ -> COLORS[3];
@@ -92,6 +101,10 @@ public final class Printer {
             case Holder<?> h -> color(h.value());
             default -> COLORS[5];
         };
+    }
+
+    public static TextColor numColor() {
+        return COLORS[1];
     }
 
     private static final ResourceLocation UNIFORM_FONT = ResourceLocation.withDefaultNamespace("uniform");
@@ -169,6 +182,14 @@ public final class Printer {
         return this;
     }
 
+    public Printer appendWithStyle(String txt, Style style) {
+        return append(Component.literal(txt).withStyle(style));
+    }
+
+    public Printer appendWithStyle(String txt, UnaryOperator<Style> style) {
+        return append(Component.literal(txt).withStyle(style));
+    }
+
     public Printer appendRaw(@Nullable Object object) {
         return append(asComponent(object));
     }
@@ -181,6 +202,10 @@ public final class Printer {
     public Printer indentedAppend(Component formattedText) {
         return appendIndent()
                 .append(formattedText);
+    }
+
+    public Printer space() {
+        return append(CommonComponents.SPACE);
     }
 
     public Printer newLine() {
@@ -217,6 +242,32 @@ public final class Printer {
         return indentedAppend(
                 Component.literal(descriptor).withStyle(ChatFormatting.RED)
         ).append(PAIR_NOTATION);
+    }
+
+    public <T> Printer iterate(
+            Iterable<T> iterable,
+            BiConsumer<Printer, T> action,
+            BiConsumer<Printer, T> onAllButLast
+    ) {
+        Assistant.iterate(
+                iterable,
+                t -> action.accept(this, t),
+                t -> onAllButLast.accept(this, t)
+        );
+        return this;
+    }
+
+    public <T> Printer iterate(
+            Stream<T> stream,
+            BiConsumer<Printer, T> action,
+            BiConsumer<Printer, T> onAllButLast
+    ) {
+        return iterate(stream.toList(), action, onAllButLast);
+    }
+
+    public <T> Printer appendStream(Stream<T> stream, BiConsumer<Printer, T> forEach) {
+        stream.forEach(t -> forEach.accept(this, t));
+        return this;
     }
 
     public <T> Printer appendCollection(Collection<T> collection, BiConsumer<Printer, T> forEach) {

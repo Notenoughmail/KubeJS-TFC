@@ -1,5 +1,7 @@
 package io.github.notenoughmail.kubejstfc.compat.worldjs.builders.cg;
 
+import dev.latvian.mods.kubejs.typings.Info;
+import dev.latvian.mods.kubejs.typings.Param;
 import dev.latvian.mods.kubejs.util.Cast;
 import dev.latvian.mods.rhino.Context;
 import dev.latvian.mods.rhino.util.ReturnsSelf;
@@ -21,6 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
+@Info("TFC default generation")
 @ReturnsSelf
 public class TFCChunkGeneratorBuilder extends ChunkGeneratorBuilder<TFCChunkGenerator> {
 
@@ -34,6 +37,10 @@ public class TFCChunkGeneratorBuilder extends ChunkGeneratorBuilder<TFCChunkGene
         rocks = new ArrayList<>();
     }
 
+    @Info(value = "Settings for the biome layout of the world", params = {
+            @Param(name = "type", value = "The biome source builder type to use for the world"),
+            @Param(name = "biomeSourceBuilder", value = "Builder for the biome source")
+    })
     public TFCChunkGeneratorBuilder biomeSource(
             Context ctx,
             ResourceLocation type,
@@ -43,11 +50,13 @@ public class TFCChunkGeneratorBuilder extends ChunkGeneratorBuilder<TFCChunkGene
         return this;
     }
 
+    @Info("The noise settings of the world")
     public TFCChunkGeneratorBuilder noiseSettings(Holder.Reference<NoiseGeneratorSettings> settings) {
         noiseSettings = settings;
         return this;
     }
 
+    @Info("The TFC settings of the world")
     public TFCChunkGeneratorBuilder settings(Context ctx, Consumer<SettingsBuilder> builder) {
         settings = SettingsBuilder.build(ctx, builder);
         return this;

@@ -1,10 +1,13 @@
 package io.github.notenoughmail.kubejstfc.util.commands.impl;
 
 import io.github.notenoughmail.kubejstfc.implementation.DataTypes;
+import io.github.notenoughmail.kubejstfc.util.Printer;
 import io.github.notenoughmail.kubejstfc.util.commands.DataType;
 import io.github.notenoughmail.kubejstfc.util.commands.KubeJSTFCCommands;
 import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.*;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.util.Mth;
 
 import java.util.Set;
@@ -26,43 +29,39 @@ public interface ListIds {
         final long totalPages = (names.size() - 1) / ELEMENTS_ON_PAGE + 1;
         final long currentPage = Mth.clamp(page, 1, totalPages);
 
-        msg.accept(Component.literal("\nShowing page %d of %d for %s".formatted(currentPage, totalPages, DataTypes.nameOf(dataType))));
-        msg.accept(Component.literal("(%d through %d of %d)".formatted(((currentPage - 1) * ELEMENTS_ON_PAGE) + 1, Math.min(names.size(), currentPage * ELEMENTS_ON_PAGE), names.size())));
-
-        names.stream()
-                .sorted()
-                .skip(ELEMENTS_ON_PAGE * (currentPage - 1))
-                .limit(ELEMENTS_ON_PAGE)
-                .map(s -> Component.literal("- ").append(
-                        Component.literal(s).withStyle(KubeJSTFCCommands.describeClickEvent(dataType, s))
-                ))
-                .forEach(msg);
+        final Printer printer = Printer.createWithHeader("Showing page %d of %d for %s".formatted(currentPage, totalPages, DataTypes.nameOf(dataType)))
+                .appendPlain("(%d through %d of %d)".formatted(((currentPage - 1) * ELEMENTS_ON_PAGE) + 1, Math.min(names.size(), currentPage * ELEMENTS_ON_PAGE), names.size()))
+                .newLine()
+                .appendStream(
+                        names.stream()
+                                .sorted()
+                                .skip(ELEMENTS_ON_PAGE * (currentPage - 1))
+                                .limit(ELEMENTS_ON_PAGE),
+                        (p, s) -> p.appendPlain("- ")
+                                .appendWithStyle(s, KubeJSTFCCommands.describeClickEvent(dataType, s))
+                                .newLine()
+                );
 
         if (totalPages > 1) {
-            final MutableComponent end = Component.literal("\n  ");
+            printer.incIndent().appendIndent();
             if (currentPage > 1) {
-                end.append(
-                        Component.literal("<<")
-                                .withStyle(s -> s
-                                        .withColor(ChatFormatting.GOLD)
-                                        .withClickEvent(clickEvent(dataType, currentPage - 1))
-                                        .withHoverEvent(PREV_PAGE)
-                                )
-                ).append(CommonComponents.SPACE);
+                printer.appendWithStyle("<<", s -> s
+                        .withColor(ChatFormatting.GOLD)
+                        .withClickEvent(clickEvent(dataType, currentPage - 1))
+                        .withHoverEvent(PREV_PAGE)
+                ).space();
             }
-            end.append("Page %d".formatted(currentPage));
+            printer.appendPlain("Page %d".formatted(currentPage));
             if (currentPage < totalPages) {
-                end.append(CommonComponents.SPACE).append(
-                        Component.literal(">>")
-                                .withStyle(s -> s
-                                        .withColor(ChatFormatting.GOLD)
-                                        .withClickEvent(clickEvent(dataType, currentPage + 1))
-                                        .withHoverEvent(NEXT_PAGE)
-                                )
-                );
+                printer.space()
+                        .appendWithStyle(">>", s -> s
+                                .withColor(ChatFormatting.GOLD)
+                                .withClickEvent(clickEvent(dataType, currentPage + 1))
+                                .withHoverEvent(NEXT_PAGE)
+                        );
             }
-            msg.accept(end);
         }
+        msg.accept(printer.getFormattedText());
         return (int) currentPage;
     }
 }

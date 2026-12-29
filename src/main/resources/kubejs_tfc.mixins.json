@@ -29,6 +29,7 @@
     "entityjs.BaseLivingEntityBuilderMixin"
   ],
   "client": [
+    "client.AnvilBlockEntityRendererMixin"
   ],
   "plugin": "io.github.notenoughmail.kubejstfc.util.mixin.KubeJSTFCMixinPlugin",
   "mixinextras": {

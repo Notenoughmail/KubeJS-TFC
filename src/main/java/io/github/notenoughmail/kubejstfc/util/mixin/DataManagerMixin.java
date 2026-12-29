@@ -2,7 +2,6 @@ package io.github.notenoughmail.kubejstfc.util.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import dev.latvian.mods.kubejs.script.ConsoleJS;
 import io.github.notenoughmail.kubejstfc.util.Assistant;
 import io.github.notenoughmail.kubejstfc.util.TFCProperties;
 import net.dries007.tfc.util.data.DataManager;

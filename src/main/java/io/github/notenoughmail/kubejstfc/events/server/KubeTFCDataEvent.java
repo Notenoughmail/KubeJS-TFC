@@ -1,7 +1,6 @@
 package io.github.notenoughmail.kubejstfc.events.server;
 
 import dev.latvian.mods.kubejs.generator.KubeResourceGenerator;
-import dev.latvian.mods.kubejs.script.ConsoleJS;
 import dev.latvian.mods.kubejs.typings.Info;
 import dev.latvian.mods.kubejs.util.KubeResourceLocation;
 import dev.latvian.mods.rhino.Context;
