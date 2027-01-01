@@ -13,6 +13,7 @@ import net.dries007.tfc.common.blocks.ExtendedProperties;
 import net.dries007.tfc.common.blocks.devices.AnvilBlock;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.Nullable;
 
@@ -21,10 +22,12 @@ public class AnvilBlockBuilder extends ExtendedPropertiesBlockBuilder {
 
     public transient int tier;
     public transient Component inventoryName;
+    public transient float itemOffset;
 
     public AnvilBlockBuilder(ResourceLocation i) {
         super(i);
         tier = 0;
+        itemOffset = 11f / 16f;
         RegistryUtils.hackBlockEntity(TFCBlockEntities.ANVIL, this);
         tag(TFCTags.Items.ANVILS.location());
     }
@@ -38,6 +41,12 @@ public class AnvilBlockBuilder extends ExtendedPropertiesBlockBuilder {
     @Info("Sets the tier of recipes the anvil can perform")
     public AnvilBlockBuilder tier(int i) {
         tier = i;
+        return this;
+    }
+
+    @Info("The vertical offset to render in-world items at")
+    public AnvilBlockBuilder itemHeight(float height) {
+        itemOffset = Mth.clamp(height, 0, 1);
         return this;
     }
 
@@ -55,7 +64,7 @@ public class AnvilBlockBuilder extends ExtendedPropertiesBlockBuilder {
 
     @Override
     public Block createObject() {
-        return new AnvilBlockJS(createExtendedProperties(), tier, inventoryName);
+        return new AnvilBlockJS(createExtendedProperties(), tier, inventoryName, itemOffset);
     }
 
     @Override
@@ -79,15 +88,21 @@ public class AnvilBlockBuilder extends ExtendedPropertiesBlockBuilder {
 
         @Nullable
         private final Component defaultName;
+        private final float itemOffset;
 
-        public AnvilBlockJS(ExtendedProperties properties, int tier, @Nullable Component defaultName) {
+        public AnvilBlockJS(ExtendedProperties properties, int tier, @Nullable Component defaultName, float itemOffset) {
             super(properties, tier);
             this.defaultName = defaultName;
+            this.itemOffset = itemOffset;
         }
 
         @Nullable
         public Component getDefaultName() {
             return defaultName;
+        }
+
+        public float getItemOffset() {
+            return itemOffset;
         }
     }
 }

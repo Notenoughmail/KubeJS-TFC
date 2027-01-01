@@ -51,6 +51,7 @@
     "extensions.TFCCCMoldItemBuilderExtensions"
   ],
   "client": [
+    "client.AnvilBlockEntityRendererMixin",
     "client.GlassworkingRecipeCategoryMixin"
   ],
   "refmap": "kubejs_tfc.refmap.json",

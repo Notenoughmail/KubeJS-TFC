@@ -1,3 +1,6 @@
+### 1.3.7 (W.I.P.)
+- Allow custom anvils to define their vertical offset
+
 ### 1.3.6
 - Fix a rare crash when a `RegisteredDataManager` reported missing values outside a server context
 - Add `#asSimpleRocksGetter` to `LayeredArea` as a way to make (simple) `RocksGetter`s that can avoid Rhino's performance costs
