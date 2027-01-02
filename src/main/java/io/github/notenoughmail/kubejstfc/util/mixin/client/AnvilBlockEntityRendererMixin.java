@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
+// TODO: TFC Next | Remove in favor of PR'd method
 @Mixin(AnvilBlockEntityRenderer.class)
 public class AnvilBlockEntityRendererMixin {
 

@@ -65,7 +65,7 @@ public class TFCTorchBlockBuilder extends ExtendedPropertiesBlockBuilder {
 
     public static final String[] TEXTURE_KEYS = { "particle", "torch" };
 
-    public static final ResourceLocation TORCH = KubeJSTFC.mc("block/torch");
+    public static final ResourceLocation DEF_MODEL = KubeJSTFC.mc("block/torch");
 
     public transient Supplier<Integer> decayLength;
     @Nullable
@@ -207,7 +207,7 @@ public class TFCTorchBlockBuilder extends ExtendedPropertiesBlockBuilder {
     @Override
     protected void generateBlockModels(KubeAssetGenerator generator) {
         ModelUtil.ifNotDefined(generator, this, m -> {
-            m.parent(TORCH);
+            m.parent(DEF_MODEL);
             m.textures(textures);
         });
     }

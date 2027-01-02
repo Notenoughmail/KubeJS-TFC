@@ -205,7 +205,9 @@ public class KubeTFCDataEvent extends KubeDataEvent {
     }
 
     public void fauna(Consumer<Fauna.Builder> builder, KubeResourceLocation id) {
-        add(Util.make(new Fauna.Builder(), builder).build(), Fauna.MANAGER, id);
+        final Fauna fauna = Util.make(new Fauna.Builder(), builder).build();
+        Assistant.validateClimatePlacement(fauna.climate());
+        add(fauna, Fauna.MANAGER, id);
     }
 
     public void climateRange(ClimateRange range, KubeResourceLocation id) {

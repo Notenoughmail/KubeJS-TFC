@@ -34,7 +34,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class TFCWallTorchBuilder extends ExtendedPropertiesBlockBuilder {
 
-    private static final ResourceLocation WALL_TORCH = KubeJSTFC.mc("block/wall_torch");
+    private static final ResourceLocation DEF_MODEL = KubeJSTFC.mc("block/wall_torch");
 
     private final TFCTorchBlockBuilder parent;
 
@@ -68,7 +68,7 @@ public class TFCWallTorchBuilder extends ExtendedPropertiesBlockBuilder {
     @Override
     protected void generateBlockModels(KubeAssetGenerator generator) {
         ModelUtil.ifNotDefined(generator, this, m -> {
-            m.parent(WALL_TORCH);
+            m.parent(DEF_MODEL);
             m.textures(textures);
         });
     }

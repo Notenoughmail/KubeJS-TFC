@@ -1,7 +1,9 @@
 TFCEvents.data(e => {
     e.fauna(f => {
         f.temperature(-10, 15)
+        f.groundwater(0, 500)
         f.forest(0, 4)
+        f.fuzzy()
         f.solid()
     }, 'minecraft:cow');
 })

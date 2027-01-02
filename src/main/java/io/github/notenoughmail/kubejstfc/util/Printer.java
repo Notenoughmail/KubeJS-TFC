@@ -367,7 +367,7 @@ public final class Printer {
     }
 
     public Printer append(String descriptor, @Nullable Object object, boolean noLineFeed) {
-        // TODO: 2.1.x | Formatting should be moved into a separate method to allow recursion, specifically for Optionals which have handled types
+        // TODO: Sep | Formatting should be moved into a separate method to allow recursion, specifically for Optionals which have handled types
         switch (object) {
             case BlockIngredient b -> b.either()
                     .ifLeft(blocks -> append(descriptor, blocks, true))
@@ -494,7 +494,7 @@ public final class Printer {
                 .closeList();
     }
 
-    // TODO: 2.1.x | Justification so columns are same width
+    // TODO: Sep | Justification so columns are same width
     public Printer appendMatrix(int[] matrix, int xSize, int zSize) {
         if (matrix.length != xSize * zSize) {
             throw new IllegalArgumentException("Matrix size must equal given dimensions! Was %s, given %s * %s = %s".formatted(matrix.length, xSize, zSize, xSize * zSize));

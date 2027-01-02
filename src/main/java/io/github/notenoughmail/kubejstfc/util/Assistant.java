@@ -24,6 +24,7 @@ import net.dries007.tfc.common.items.ToolItem;
 import net.dries007.tfc.util.registry.RegistryMetal;
 import net.dries007.tfc.util.registry.RegistryRock;
 import net.dries007.tfc.util.registry.RegistryWood;
+import net.dries007.tfc.world.placement.ClimatePlacement;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -46,10 +47,8 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.*;
-import java.util.function.Consumer;
+import java.util.function.*;
 import java.util.function.Function;
-import java.util.function.Predicate;
-import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 public interface Assistant {
@@ -290,6 +289,25 @@ public interface Assistant {
                 Math.pow((b0.getX() - b1.getX()), 2) +
                         Math.pow((b0.getZ() - b1.getZ()), 2)
         ));
+    }
+
+    static ClimatePlacement validateClimatePlacement(ClimatePlacement placement) {
+        if (placement.fuzzy) {
+            final Function<String, KubeRuntimeException> err = s ->
+                    new KubeRuntimeException("Bounds for " + s + " should be set to non-infinite values if fuzzy!");
+            final BiPredicate<Float, Float> badBounds = (min, max) -> {
+                final float avg = (max + min) / 2F;
+                if (Float.isNaN(avg)) return true;
+                return Float.isNaN((0 - avg) / (max - min));
+            };
+            if (badBounds.test(placement.getMinTemp(), placement.getMaxTemp()))
+                throw err.apply("temperature");
+            if (badBounds.test(placement.getMinGroundwater(), placement.getMaxGroundwater()))
+                throw err.apply("groundwater");
+            if (badBounds.test(placement.getMinRainVariance(), placement.getMaxRainVariance()))
+                throw err.apply("rain variance");
+        }
+        return placement;
     }
 
     static <K, V> Supplier<Map<K, V>> unmodifiableView(Supplier<Map<K, V>> constructor, Consumer<Map<K, V>> builder) {

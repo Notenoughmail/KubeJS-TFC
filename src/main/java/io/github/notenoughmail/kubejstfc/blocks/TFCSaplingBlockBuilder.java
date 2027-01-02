@@ -4,12 +4,17 @@ import dev.latvian.mods.kubejs.block.BlockItemBuilder;
 import dev.latvian.mods.kubejs.client.ModelGenerator;
 import dev.latvian.mods.kubejs.generator.KubeAssetGenerator;
 import dev.latvian.mods.kubejs.item.ItemBuilder;
+import dev.latvian.mods.kubejs.registry.AdditionalObjectRegistry;
 import dev.latvian.mods.kubejs.registry.ModelledBuilderBase;
 import dev.latvian.mods.kubejs.typings.Info;
+import dev.latvian.mods.kubejs.util.KubeResourceLocation;
 import dev.latvian.mods.rhino.util.ReturnsSelf;
+import io.github.notenoughmail.kubejstfc.blocks.sub.PottedPlantBuilder;
 import io.github.notenoughmail.kubejstfc.builders.block.ExtendedPropertiesBlockBuilder;
 import io.github.notenoughmail.kubejstfc.registry.BuilderRefs;
 import io.github.notenoughmail.kubejstfc.registry.RegistryWoodBuilder;
+import io.github.notenoughmail.kubejstfc.util.Assistant;
+import io.github.notenoughmail.kubejstfc.util.DelayedBuilder;
 import io.github.notenoughmail.kubejstfc.util.IAcceptRegistryWoodBuilder;
 import io.github.notenoughmail.kubejstfc.util.ModelUtil;
 import net.dries007.tfc.common.blockentities.TFCBlockEntities;
@@ -25,6 +30,7 @@ import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 // TODO: 2.1.x | Potted variant
@@ -39,12 +45,18 @@ public class TFCSaplingBlockBuilder extends ExtendedPropertiesBlockBuilder imple
 
     @Nullable
     public transient RegistryWoodBuilder wood;
+    public transient final DelayedBuilder.NullCapable<PottedPlantBuilder> potted;
 
     public TFCSaplingBlockBuilder(ResourceLocation i) {
         super(i);
         growth = () -> 8;
         treeGrower = Wood.OAK.tree();
         sand = false;
+        potted = PottedPlantBuilder.pot(this, (gen, tex) -> {
+            gen.parent(PottedPlantBuilder.POT_CROSS);
+            gen.textures(textures);
+            gen.textures(tex);
+        });
         BuilderRefs.hackBlockEntity(TFCBlockEntities.TICK_COUNTER, this);
     }
 
@@ -72,19 +84,29 @@ public class TFCSaplingBlockBuilder extends ExtendedPropertiesBlockBuilder imple
     }
 
     @Override
-    public IAcceptRegistryWoodBuilder useRegistryWood(RegistryWoodBuilder builder) {
+    public TFCSaplingBlockBuilder useRegistryWood(RegistryWoodBuilder builder) {
         builder.accept(this, Wood.BlockType.SAPLING);
         wood = builder;
         return this;
     }
 
-    public IAcceptRegistryWoodBuilder useTheseValuesForWood() {
+    @Override
+    public TFCSaplingBlockBuilder useTheseValuesForWood() {
         return applyValuesToWood(
                 wood,
                 w -> w
                         .treeGrower(treeGrower)
                         .ticksToGrowSupplier(growth)
         );
+    }
+
+    public TFCSaplingBlockBuilder potted(@Nullable Consumer<PottedPlantBuilder> pot) {
+        return potted(null, pot);
+    }
+
+    public TFCSaplingBlockBuilder potted(@Nullable KubeResourceLocation id, @Nullable Consumer<PottedPlantBuilder> pot) {
+        potted.accept(id, pot);
+        return this;
     }
 
     @Info("Sets the tree feature of the sapling")
@@ -127,6 +149,12 @@ public class TFCSaplingBlockBuilder extends ExtendedPropertiesBlockBuilder imple
                         wood.ticksToGrow(),
                 sand
         );
+    }
+
+    @Override
+    public void createAdditionalObjects(AdditionalObjectRegistry registry) {
+        super.createAdditionalObjects(registry);
+        Assistant.addBlock(registry, potted);
     }
 
     @Override

@@ -9,6 +9,8 @@
 - Add commands for finding a specific climate and checking the spawn conditions of a mob
 - Allow custom anvils to specify the height at which items will render in-world
 - Allow custom anvils to specify their hitbox
+- The dead variants of custom torches now use TFC's dead torch models as the default base model
+- Custom saplings now have potted variants by default
 
 ### 2.1.0
 - Add support for FirmaLife recipes

@@ -3,6 +3,7 @@ package io.github.notenoughmail.kubejstfc.compat.worldjs.support;
 import dev.latvian.mods.kubejs.typings.Info;
 import dev.latvian.mods.rhino.util.HideFromJS;
 import dev.latvian.mods.rhino.util.ReturnsSelf;
+import io.github.notenoughmail.kubejstfc.util.Assistant;
 import io.github.notenoughmail.worldjs.util.Validations;
 import net.dries007.tfc.world.chunkdata.ForestType;
 import net.dries007.tfc.world.placement.ClimatePlacement;
@@ -60,7 +61,7 @@ public record ClimatePlacementBuilder(
 
     @HideFromJS
     public ClimatePlacement build(@Nullable String methodName) {
-        return new ClimatePlacement(
+        return Assistant.validateClimatePlacement(new ClimatePlacement(
                 minTemp, maxTemp,
                 minGroundwater, maxGroundwater,
                 minRainVariance, maxRainVariance,
@@ -71,6 +72,6 @@ public record ClimatePlacementBuilder(
                 minElevation, maxElevation,
                 fuzzy,
                 ignoreRivers
-        );
+        ));
     }
 }
